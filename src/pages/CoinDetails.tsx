@@ -143,7 +143,7 @@ const CoinDetails = () => {
 
           <CoinChart coinId={coin.id} />
 
-          <div className="flex justify-between mb-4">
+          <div className="flex justify-between mb-6">
             {coin.links.homepage[0] && (
               <WebLinks
                 link={coin.links.homepage[0]}
