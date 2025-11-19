@@ -1,0 +1,82 @@
+import { useEffect, useState } from "react";
+import CoinCard from "./components/CoinCard";
+
+const API_URL =
+  "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false";
+
+export type Coin = {
+  id: string;
+  symbol: string;
+  name: string;
+  image: string;
+  current_price: number;
+  market_cap: number;
+  market_cap_rank: number;
+  fully_diluted_valuation: number;
+  total_volume: number;
+  high_24h: number;
+  low_24h: number;
+  price_change_24h: number;
+  price_change_percentage_24h: number;
+  market_cap_change_24h: number;
+  market_cap_change_percentage_24h: number;
+  circulating_supply: number;
+  total_supply: number;
+  max_supply: number;
+  ath: number;
+  ath_change_percentage: number;
+  ath_date: string;
+  atl: number;
+  atl_change_percentage: number;
+  atl_date: string;
+  roi: {
+    times: number;
+    currency: string;
+    percentage: number;
+  } | null;
+  last_updated: string;
+};
+
+const App = () => {
+  const [coins, setCoins] = useState<Array<Coin>>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchCoinsAsync = async () => {
+      try {
+        setLoading(true);
+        const result = await fetch(API_URL);
+
+        if (!result.ok) {
+          throw new Error("Failed to fetch data.");
+        }
+        const data: Coin[] = await result.json();
+        setCoins((_) => [...data]);
+      } catch (error) {
+        setError((error as Error).message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCoinsAsync();
+  }, []);
+
+  return (
+    <div>
+      <h1 className="text-white text-3xl font-bold">🚀 Crypto Dash</h1>
+      {loading && <p className="text-white text-sm font-bold">Loading...</p>}
+      {error && <div className="">{error}</div>}
+      {!loading && !error && (
+        <main className="mt-4 mx-auto grid gap-4 sm:grid-cols-1 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 2xl:gap-6     ">
+          {coins.map((coin) => (
+            <CoinCard key={coin.id} coin={coin} />
+          ))}
+        </main>
+      )}
+    </div>
+  );
+};
+
+export default App;
