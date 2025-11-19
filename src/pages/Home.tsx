@@ -2,6 +2,7 @@ import CoinCard from "../components/CoinCard";
 import FilterControl from "../components/FilterControl";
 import LimitControl from "../components/LimitControl";
 import SortControl from "../components/SortControl";
+import Spinner from "../components/Spinner";
 import type { Coin } from "../types/Coin";
 
 const HomePage = ({
@@ -58,7 +59,7 @@ const HomePage = ({
   return (
     <div>
       <h1 className="text-white text-3xl font-bold">🚀 Crypto Dash</h1>
-      {loading && <p className="text-white text-sm font-bold">Loading...</p>}
+      {loading && <Spinner />}
       {error && <div className="text-white text-sm font-bold">{error}</div>}
 
       <div className="mt-4 flex justify-between gap-4">

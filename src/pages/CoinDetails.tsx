@@ -170,7 +170,7 @@ const CoinDetails = () => {
           <div className="flex gap-2 flex-wrap">
             {coin.categories.length > 0 &&
               coin.categories.map((category) => (
-                <span className="text-xs border border-white-700 p-1">
+                <span className="text-xs border border-white-700 p-1 hover:bg-green-700">
                   {" "}
                   {category}
                 </span>
