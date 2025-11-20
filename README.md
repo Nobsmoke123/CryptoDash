@@ -1,73 +1,124 @@
-# React + TypeScript + Vite
+# 🚀 CryptoDash
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Crypto Dash is a React + TypeScript dashboard that surfaces live market data from the CoinGecko API. Track prices, volumes, market caps, and detailed metrics for any listed asset—all rendered with Tailwind UI components and Chart.js visualizations.
 
-Currently, two official plugins are available:
+**Live Preview:** [crypto-dash-rpjw.vercel.app](https://crypto-dash-rpjw.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Real-time market table** with sortable columns for market cap, price, volume, and 24‑hour change.
+- **Search & filtering** to quickly narrow results by coin name or ticker symbol.
+- **Adjustable pagination window** (20–500 coins per request) to balance precision vs. performance.
+- **Coin detail pages** featuring descriptions, key stats, category tags, external links, and 7‑day sparkline charts.
+- **Responsive design** powered by Tailwind so the dashboard works seamlessly on desktop or mobile.
+- **Client-side routing** with React Router for instant page transitions without full reloads.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19 + TypeScript
+- Vite 7 for bundling and lightning-fast dev server
+- Tailwind CSS 4 (via `@tailwindcss/vite`) for utility-first styling
+- React Router 7 for navigation
+- Chart.js 4 & `react-chartjs-2` for time-series visualizations
+- date-fns & `chartjs-adapter-date-fns` for timeline formatting
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+### 1. Prerequisites
+
+- Node.js 18+ (or any version supported by Vite 7)
+- npm (comes with Node)
+
+### 2. Install dependencies
+
+```bash
+cd /Users/colbalt9/Documents/crypto-dashboard
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Configure environment variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create a `.env` file at the project root:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+VITE_API_URL=https://api.coingecko.com/api/v3/coins/markets
+VITE_COIN_API_URL=https://api.coingecko.com/api/v3/coins
 ```
+
+> Both URLs are public CoinGecko endpoints. Consider adding a proxy or caching layer if you expect heavy traffic to avoid rate limits.
+
+### 4. Run locally
+
+```bash
+npm run dev
+```
+
+Vite will print a local URL (default `http://localhost:5173`). The dev server features hot module reloading for a tight feedback loop.
+
+### 5. Production build
+
+```bash
+npm run build    # type-check + bundle
+npm run preview  # serve the production build locally
+```
+
+### 6. Linting
+
+```bash
+npm run lint
+```
+
+---
+
+## Deployment
+
+The project is currently deployed on Vercel: [crypto-dash-rpjw.vercel.app](https://crypto-dash-rpjw.vercel.app).
+
+To deploy your own instance:
+
+1. Push the repo to GitHub (or your preferred git host).
+2. Import the repository into Vercel.
+3. Set the same `.env` variables (`VITE_API_URL`, `VITE_COIN_API_URL`) in the Vercel project settings.
+4. Trigger a deploy—Vercel detects the Vite app and uses `npm run build` automatically.
+
+---
+
+## Project Structure
+
+```
+src/
+  components/     # Shared UI controls, cards, charts, utilities
+  pages/          # Route-level screens (Home, About, CoinDetails, NotFound)
+  types/          # TypeScript definitions for CoinGecko responses
+  App.tsx         # Root component that orchestrates state & routing
+  main.tsx        # Entry point with React Router setup
+  index.css       # Tailwind entry + global styles
+```
+
+---
+
+## Data & Rate Limits
+
+- Data Source: [CoinGecko API](https://www.coingecko.com/en/api/documentation)
+- Requests pulled directly from the browser; no API keys are required.
+- Be mindful of CoinGecko's free-tier limits (50 calls/minute). Heavy usage should add debouncing, caching, or server-side proxying.
+
+---
+
+## Contributing
+
+1. Fork the repo & create a feature branch.
+2. Run `npm run lint` and `npm run build` before opening a PR.
+3. Describe the feature/fix along with any screenshots or reproduction steps.
+
+---
+
+## License
+
+This project is available under the MIT License. See `LICENSE` if present or add one that fits your needs.
